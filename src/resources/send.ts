@@ -1,3 +1,4 @@
+import { encodeBase64 } from "../base64";
 import { type RequestConfig, request } from "../request";
 import type {
   RequestOptions,
@@ -62,7 +63,19 @@ export class Send {
    * ```
    */
   email(params: SendEmailParams, options?: RequestOptions): Promise<SendEmailResponse> {
-    return request<SendEmailResponse>(this.#config, "POST", "/v1/emails/send", params, options);
+    const body = params.attachments
+      ? {
+          ...params,
+          attachments: params.attachments.map((attachment) => ({
+            ...attachment,
+            content:
+              typeof attachment.content === "string"
+                ? attachment.content
+                : encodeBase64(attachment.content),
+          })),
+        }
+      : params;
+    return request<SendEmailResponse>(this.#config, "POST", "/v1/emails/send", body, options);
   }
 
   /**

@@ -36,6 +36,30 @@ console.log(result.id, result.status); // "email_...", "queued"
 `from` must be on a domain you have verified with Kazuni. `to` is a single recipient address per
 request.
 
+### Attachments
+
+Pass `attachments` to send files with the email. `content` is either a base64 string or raw bytes
+(`Uint8Array` or a Node `Buffer`), which the SDK base64-encodes for you.
+
+```ts
+import { readFile } from "node:fs/promises";
+
+await kazuni.send.email({
+  from: "Acme <billing@acme.example>",
+  to: "customer@example.com",
+  subject: "Your invoice",
+  html: "<p>Your invoice is attached.</p>",
+  attachments: [
+    { filename: "Invoice 1042.pdf", contentType: "application/pdf", content: await readFile("invoice.pdf") },
+  ],
+});
+```
+
+Up to 10 files and 10 MB in total, decoded. Allowed types are `application/pdf`, `image/png`,
+`image/jpeg`, `image/gif`, `text/csv`, `text/plain` and `text/calendar`. The hosted API also caps the
+whole request at 4.5 MB, so keep attachments under about 3 MB in total there. Base64 adds a
+third to their size.
+
 ## Configuration
 
 `new Kazuni(apiKey)` is shorthand for `new Kazuni({ apiKey })`. The full options object:

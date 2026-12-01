@@ -113,6 +113,23 @@ export interface SendEmailParams {
    * instant. Must be in the future and within 30 days.
    */
   scheduledAt?: string;
+
+  attachments?: EmailAttachment[];
+}
+
+export type AttachmentContentType =
+  | "application/pdf"
+  | "image/png"
+  | "image/jpeg"
+  | "image/gif"
+  | "text/csv"
+  | "text/plain"
+  | "text/calendar";
+
+export interface EmailAttachment {
+  filename: string;
+  contentType: AttachmentContentType;
+  content: string | Uint8Array;
 }
 
 /**
