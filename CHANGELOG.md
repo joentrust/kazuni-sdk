@@ -1,3 +1,14 @@
+# 0.7.0 (unreleased)
+
+
+### Features
+
+* add `attachments` to `send.email()`: `{ filename, contentType, content }`, where `content` is a base64 string or a `Uint8Array`/`Buffer` the SDK encodes
+* export `encodeBase64` and the `EmailAttachment` and `AttachmentContentType` types
+
+Needs a Kazuni API with attachment support (joentrust/kazuni-platform PR 101). An older API ignores the field and sends the email without the files.
+
+
 # [0.6.0](https://github.com/joentrust/kazuni-sdk/compare/v0.5.2...v0.6.0) (2026-11-28)
 
 
