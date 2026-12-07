@@ -5,7 +5,9 @@ import {
   type RequestConfig,
   request,
 } from "./request";
+import { Automations } from "./resources/automations";
 import { Contacts } from "./resources/contacts";
+import { Events } from "./resources/events";
 import { Messages } from "./resources/messages";
 import { Send } from "./resources/send";
 import type { KazuniConstructorArg, MeResponse } from "./types";
@@ -38,6 +40,10 @@ export class Kazuni {
 
   /** Contact management - create, look up, update, and manage identifiers/subscriptions. See {@link Contacts}. */
   readonly contacts: Contacts;
+
+  readonly events: Events;
+
+  readonly automations: Automations;
 
   #config: RequestConfig;
 
@@ -81,6 +87,8 @@ export class Kazuni {
     this.send = new Send(this.#config);
     this.messages = new Messages(this.#config);
     this.contacts = new Contacts(this.#config);
+    this.events = new Events(this.#config);
+    this.automations = new Automations(this.#config);
   }
 
   /**
