@@ -5,11 +5,11 @@ import {
   type RequestConfig,
   request,
 } from "./request";
+import { Automations } from "./resources/automations";
 import { Contacts } from "./resources/contacts";
+import { Events } from "./resources/events";
 import { Messages } from "./resources/messages";
 import { Send } from "./resources/send";
-import { Events } from "./resources/events";
-import { Automations } from "./resources/automations";
 import type { KazuniConstructorArg, MeResponse } from "./types";
 
 /**

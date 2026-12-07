@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { Kazuni } from "./client";
 import { DEFAULT_BASE_URL, request } from "./request";
-import type { AutomationDefinition } from "./resources/automations";
+import type { AutomationDefinition, AutomationStatus } from "./resources/automations";
 
 interface CliConfig {
   apiKey?: string;
@@ -36,7 +36,8 @@ function parseFlags(args: string[]): {
   const positional: string[] = [];
   const flags: Record<string, string | boolean> = {};
   for (let i = 0; i < args.length; i++) {
-    const token = args[i]!;
+    const token = args[i];
+    if (token === undefined) continue;
     if (token === "--json") {
       flags.json = true;
     } else if (token.startsWith("--")) {
@@ -49,7 +50,10 @@ function parseFlags(args: string[]): {
         flags[key] = true;
       }
     } else if (token === "-f" && args[i + 1]) {
-      flags.f = args[i + 1]!;
+      const next = args[i + 1];
+      if (next) {
+        flags.f = next;
+      }
       i++;
     } else {
       positional.push(token);
@@ -116,7 +120,7 @@ export async function runCli(argv: string[]): Promise<number> {
         "  events send --name <event> --email <addr> [--external-id <id>] [--data '<json>'] [--json]",
         "  templates list [--json]",
         "  templates push -f <path.html> --name <name> [--subject <subj>] [--json]",
-      ].join("\n")
+      ].join("\n"),
     );
     return 0;
   }
@@ -124,10 +128,13 @@ export async function runCli(argv: string[]): Promise<number> {
   if (group === "login") {
     const key = typeof flags.key === "string" ? flags.key : undefined;
     if (!key) throw new Error("kazuni login requires --key <cl_...>");
-    const baseUrl =
-      typeof flags["base-url"] === "string" ? flags["base-url"] : DEFAULT_BASE_URL;
+    const baseUrl = typeof flags["base-url"] === "string" ? flags["base-url"] : DEFAULT_BASE_URL;
     saveConfig({ apiKey: key, baseUrl });
-    output({ saved: true, path: configPath(), baseUrl }, asJson, () => `Saved credentials to ${configPath()}`);
+    output(
+      { saved: true, path: configPath(), baseUrl },
+      asJson,
+      () => `Saved credentials to ${configPath()}`,
+    );
     return 0;
   }
 
@@ -135,14 +142,15 @@ export async function runCli(argv: string[]): Promise<number> {
 
   if (group === "automations") {
     if (cmd === "list") {
-      const status = typeof flags.status === "string" ? (flags.status as any) : undefined;
+      const status =
+        typeof flags.status === "string" ? (flags.status as AutomationStatus) : undefined;
       const res = await client.automations.list(status ? { status } : undefined);
       output(res, asJson, () =>
         res.automations.length === 0
           ? "No automations found."
           : res.automations
               .map((a) => `${a.slug}\t${a.status}\tv${a.version}\t${a.name}`)
-              .join("\n")
+              .join("\n"),
       );
       return 0;
     }
@@ -177,7 +185,7 @@ export async function runCli(argv: string[]): Promise<number> {
           `  excluded_suppressed: ${res.excluded_suppressed}`,
           `  excluded_frequency_cap: ${res.excluded_frequency_cap}`,
           `  excluded_cooldown: ${res.excluded_cooldown}`,
-        ].join("\n")
+        ].join("\n"),
       );
       return 0;
     }
@@ -197,20 +205,25 @@ export async function runCli(argv: string[]): Promise<number> {
     }
 
     if (cmd === "test") {
-      if (!arg1) throw new Error("Usage: kazuni automations test <slug> --step <key> --email <addr>");
+      if (!arg1)
+        throw new Error("Usage: kazuni automations test <slug> --step <key> --email <addr>");
       const stepKey = typeof flags.step === "string" ? flags.step : undefined;
       const email = typeof flags.email === "string" ? flags.email : undefined;
       if (!stepKey || !email) {
         throw new Error("kazuni automations test requires --step <key> and --email <addr>");
       }
-      const externalId = typeof flags["external-id"] === "string" ? flags["external-id"] : undefined;
+      const externalId =
+        typeof flags["external-id"] === "string" ? flags["external-id"] : undefined;
       const res = await client.automations.test(arg1, {
         step_key: stepKey,
         email,
         ...(externalId ? { external_id: externalId } : {}),
       });
-      output(res, asJson, () =>
-        `Test ${res.slug}/${res.step_key}: ${res.status}${res.message_id ? ` (${res.message_id})` : ""}`
+      output(
+        res,
+        asJson,
+        () =>
+          `Test ${res.slug}/${res.step_key}: ${res.status}${res.message_id ? ` (${res.message_id})` : ""}`,
       );
       return 0;
     }
@@ -224,7 +237,7 @@ export async function runCli(argv: string[]): Promise<number> {
           `  enrollments: ${JSON.stringify(res.enrollments)}`,
           `  daily_cap: ${res.daily_cap.used_today} / ${res.daily_cap.limit ?? "unlimited"}`,
           `  treatment_return_rate: ${(res.treatment_return_rate * 100).toFixed(1)}%`,
-        ].join("\n")
+        ].join("\n"),
       );
       return 0;
     }
@@ -266,7 +279,9 @@ export async function runCli(argv: string[]): Promise<number> {
       const file = typeof flags.f === "string" ? flags.f : undefined;
       const name = typeof flags.name === "string" ? flags.name : undefined;
       if (!file || !name) {
-        throw new Error("Usage: kazuni templates push -f <path.html> --name <name> [--subject <subj>]");
+        throw new Error(
+          "Usage: kazuni templates push -f <path.html> --name <name> [--subject <subj>]",
+        );
       }
       const rawHtml = readFileSync(file, "utf8");
       const subject = typeof flags.subject === "string" ? flags.subject : name;

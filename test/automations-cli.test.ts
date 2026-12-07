@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Kazuni } from "../src/client";
 import { runCli } from "../src/cli";
+import { Kazuni } from "../src/client";
 
 describe("Kazuni SDK events & automations", () => {
   afterEach(() => {
@@ -13,8 +13,8 @@ describe("Kazuni SDK events & automations", () => {
         new Response(JSON.stringify({ accepted: 1, duplicates: 0, results: [] }), {
           status: 202,
           headers: { "Content-Type": "application/json" },
-        })
-      )
+        }),
+      ),
     );
     vi.stubGlobal("fetch", fetchMock);
 
@@ -35,8 +35,8 @@ describe("Kazuni SDK events & automations", () => {
     ]);
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchMock.mock.calls[0]![0]).toBe("http://localhost:8000/v1/events");
-    expect(JSON.parse(fetchMock.mock.calls[1]![1].body)).toHaveProperty("events");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("http://localhost:8000/v1/events");
+    expect(JSON.parse(fetchMock.mock.calls[1]?.[1].body)).toHaveProperty("events");
   });
 
   it("supports automations CRUD, dry-run, test, stats, and CLI --json", async () => {
@@ -58,15 +58,15 @@ describe("Kazuni SDK events & automations", () => {
               daily_cap_remaining: 500,
               sample_contacts: [],
             }),
-            { status: 200, headers: { "Content-Type": "application/json" } }
-          )
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          ),
         );
       }
       return Promise.resolve(
         new Response(JSON.stringify({ automations: [] }), {
           status: 200,
           headers: { "Content-Type": "application/json" },
-        })
+        }),
       );
     });
     vi.stubGlobal("fetch", fetchMock);

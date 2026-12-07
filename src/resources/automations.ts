@@ -150,7 +150,7 @@ export class Automations {
     return request<AutomationResponse>(
       this.#config,
       "GET",
-      `/v1/automations/${encodeURIComponent(slug)}`
+      `/v1/automations/${encodeURIComponent(slug)}`,
     );
   }
 
@@ -159,7 +159,7 @@ export class Automations {
       this.#config,
       "PUT",
       `/v1/automations/${encodeURIComponent(slug)}`,
-      definition
+      definition,
     );
   }
 
@@ -167,7 +167,7 @@ export class Automations {
     return request<AutomationResponse>(
       this.#config,
       "POST",
-      `/v1/automations/${encodeURIComponent(slug)}/activate`
+      `/v1/automations/${encodeURIComponent(slug)}/activate`,
     );
   }
 
@@ -175,7 +175,7 @@ export class Automations {
     return request<AutomationResponse>(
       this.#config,
       "POST",
-      `/v1/automations/${encodeURIComponent(slug)}/pause`
+      `/v1/automations/${encodeURIComponent(slug)}/pause`,
     );
   }
 
@@ -183,7 +183,7 @@ export class Automations {
     return request<DryRunAutomationResponse>(
       this.#config,
       "POST",
-      `/v1/automations/${encodeURIComponent(slug)}/dry-run`
+      `/v1/automations/${encodeURIComponent(slug)}/dry-run`,
     );
   }
 
@@ -192,7 +192,7 @@ export class Automations {
       this.#config,
       "POST",
       `/v1/automations/${encodeURIComponent(slug)}/test`,
-      params
+      params,
     );
   }
 
@@ -200,7 +200,7 @@ export class Automations {
     return request<AutomationStatsResponse>(
       this.#config,
       "GET",
-      `/v1/automations/${encodeURIComponent(slug)}/stats`
+      `/v1/automations/${encodeURIComponent(slug)}/stats`,
     );
   }
 }
