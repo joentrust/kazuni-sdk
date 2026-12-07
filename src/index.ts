@@ -5,6 +5,30 @@ export type { KazuniErrorOptions } from "./errors";
 export { Contacts } from "./resources/contacts";
 export { Messages } from "./resources/messages";
 export { Send } from "./resources/send";
+export { Events } from "./resources/events";
+export { Automations } from "./resources/automations";
+export type {
+  EventContactInput,
+  TrackEventParams,
+  TrackEventResultItem,
+  TrackEventsResponse,
+} from "./resources/events";
+export type {
+  AutomationDefinition,
+  AutomationExitCondition,
+  AutomationGuardrails,
+  AutomationResponse,
+  AutomationStatsResponse,
+  AutomationStatus,
+  AutomationStep,
+  AutomationTrigger,
+  ContactFilter,
+  DryRunAutomationResponse,
+  FilterOperator,
+  ListAutomationsResponse,
+  TestAutomationStepParams,
+  TestAutomationStepResponse,
+} from "./resources/automations";
 export type {
   AddIdentifierParams,
   AttachmentContentType,
