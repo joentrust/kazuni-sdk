@@ -7,8 +7,18 @@ export { Messages } from "./resources/messages";
 export { Send } from "./resources/send";
 export { Events } from "./resources/events";
 export { Automations } from "./resources/automations";
+export { PushTokens } from "./resources/push-tokens";
+export type {
+  PushPlatform,
+  RegisterPushTokenParams,
+  RegisterPushTokenResponse,
+  RemovePushTokenParams,
+  RemovePushTokenResponse,
+  WebPushSubscription,
+} from "./resources/push-tokens";
 export type {
   EventContactInput,
+  EventPushTokenInput,
   TrackEventParams,
   TrackEventResultItem,
   TrackEventsResponse,

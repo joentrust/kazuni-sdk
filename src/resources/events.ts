@@ -1,5 +1,13 @@
 import { type RequestConfig, request } from "../request";
 import type { RequestOptions } from "../types";
+import type { PushPlatform, WebPushSubscription } from "./push-tokens";
+
+export interface EventPushTokenInput {
+  platform: PushPlatform;
+  token: string;
+  app_id?: string;
+  subscription?: WebPushSubscription;
+}
 
 export interface EventContactInput {
   external_id?: string;
@@ -8,6 +16,7 @@ export interface EventContactInput {
   first_name?: string;
   last_name?: string;
   attributes?: Record<string, string | number | boolean>;
+  push_token?: EventPushTokenInput;
 }
 
 export interface TrackEventParams {
