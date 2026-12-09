@@ -9,6 +9,7 @@ import { Automations } from "./resources/automations";
 import { Contacts } from "./resources/contacts";
 import { Events } from "./resources/events";
 import { Messages } from "./resources/messages";
+import { PushTokens } from "./resources/push-tokens";
 import { Send } from "./resources/send";
 import type { KazuniConstructorArg, MeResponse } from "./types";
 
@@ -44,6 +45,8 @@ export class Kazuni {
   readonly events: Events;
 
   readonly automations: Automations;
+
+  readonly pushTokens: PushTokens;
 
   #config: RequestConfig;
 
@@ -89,6 +92,7 @@ export class Kazuni {
     this.contacts = new Contacts(this.#config);
     this.events = new Events(this.#config);
     this.automations = new Automations(this.#config);
+    this.pushTokens = new PushTokens(this.#config);
   }
 
   /**

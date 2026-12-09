@@ -45,12 +45,19 @@ export type AutomationStep =
   | {
       key: string;
       type: "send";
-      channel: "email" | "sms";
-      template_id: string;
+      channel: "email" | "sms" | "push" | "whatsapp";
+      template_id?: string;
       from_email?: string;
       from_name?: string;
+      from_sender?: string;
       subject?: string;
       preheader?: string;
+      title?: string;
+      body?: string;
+      deep_link?: string;
+      data?: Record<string, string>;
+      whatsapp_template_name?: string;
+      whatsapp_language?: string;
       enrich_webhook_url?: string;
     };
 
