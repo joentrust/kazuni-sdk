@@ -50,6 +50,7 @@ export type AutomationStep =
       from_email?: string;
       from_name?: string;
       from_sender?: string;
+      reply_to?: string | string[];
       subject?: string;
       preheader?: string;
       title?: string;
